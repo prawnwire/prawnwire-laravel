@@ -183,10 +183,6 @@ container; the client uses it when one is bound.
 
 ## Development
 
-This package depends on `prawnwire/prawnwire-php` through a path repository (`../prawnwire-php`), so both folders sit
-side by side while you work on them. Once prawnwire-php is on Packagist, the path repository is ignored for everyone
-who installs this package.
-
 ```sh
 composer install
 vendor/bin/phpunit

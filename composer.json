@@ -25,18 +25,6 @@
         "orchestra/testbench": "^9.0 || ^10.0",
         "phpunit/phpunit": "^10.5 || ^11.5"
     },
-    "repositories": [
-        {
-            "type": "path",
-            "url": "../prawnwire-php",
-            "options": {
-                "symlink": true,
-                "versions": {
-                    "prawnwire/prawnwire-php": "0.1.0"
-                }
-            }
-        }
-    ],
     "autoload": {
         "psr-4": {
             "Prawnwire\\Laravel\\": "src/"
