@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3', '8.4']
+        laravel: ['11.*', '12.*']
+        include:
+          - php: '8.5'
+            laravel: '12.*'
+    name: PHP ${{ matrix.php }} / Laravel ${{ matrix.laravel }}
+    steps:
+      # The package depends on prawnwire/prawnwire-php through a path repository, so both repositories sit side by
+      # side. Until prawnwire-php is tagged on Packagist, this checks it out next to this one.
+      - uses: actions/checkout@v4
+        with:
+          path: prawnwire-laravel
+      - uses: actions/checkout@v4
+        with:
+          repository: prawnwire/prawnwire-php
+          path: prawnwire-php
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, json, mbstring
+          coverage: none
+      - name: Pick the Laravel version
+        working-directory: prawnwire-laravel
+        run: |
+          composer require "laravel/framework:${{ matrix.laravel }}" --no-update --no-interaction
+          # Every Laravel 11 release now has a published advisory, which Composer blocks by default.
+          composer update --prefer-dist --no-interaction --no-progress --no-security-blocking
+      - name: Test
+        working-directory: prawnwire-laravel
+        run: vendor/bin/phpunit
