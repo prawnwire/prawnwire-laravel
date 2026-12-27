@@ -88,8 +88,26 @@ $page = Prawnwire::agentMailboxes()->messages->list('walk-3@example.com');
 ```
 
 `Prawnwire::me()` and the resources (`emails()`, `suppressions()`, `domains()`, `members()`, `plans()`, `contacts()`,
-`lists()`, `fields()`, `tags()`, `hooks()`, `agentMailboxes()`, `agentWebhooks()`) are the same as in prawnwire-php;
+`lists()`, `fields()`, `tags()`, `hooks()`, `agentMailboxes()`, `agentWebhooks()`, and the Templates and Newsletters resources
+`templates()`, `events()`, `segments()`, `forms()`, `goals()`, `folders()`, `campaigns()`, `flows()`, `newsletters()`, `themes()`,
+`components()`, `footers()`, `assets()`, `sendingAddresses()`) are the same as in prawnwire-php;
 its README lists every method, the shape of the results, and the errors. You can also inject `Prawnwire\Client`.
+
+### Send with a template
+
+Write a template once, then send it with the values for each message. A Laravel `Mailable` has no template of its own, so send these
+through the facade:
+
+```php
+Prawnwire::emails()->sendWithTemplate([
+    'from' => 'Northwind <billing@example.com>',
+    'to' => 'ada@example.com',
+    'templateAlias' => 'receipt', // or 'templateId' => 7
+    'templateModel' => ['name' => 'Ada', 'receipt_id' => 'R-7'],
+]);
+```
+
+The keys of `templateModel` are yours and are never renamed. `Prawnwire::templates()` has `list`, `get`, `edit`, `delete`, `stats` and `validate`.
 
 ### Agent mailboxes
 

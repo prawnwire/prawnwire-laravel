@@ -6,6 +6,16 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
+Requires `prawnwire/prawnwire-php` 0.2.0 or newer.
+
+### Added
+
+- Facade accessors for the new resources: `templates()`, `events()`, `segments()`, `forms()`, `goals()`, `folders()`, `campaigns()`, `flows()`,
+  `newsletters()`, `themes()`, `components()`, `footers()`, `assets()` and `sendingAddresses()`. `Prawnwire::emails()->sendWithTemplate()`
+  and `sendBatchWithTemplates()` come with the client.
+
 ## [0.1.0] - 2026-12-11
 
 ### Added
