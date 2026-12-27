@@ -21,6 +21,25 @@ final class FacadeTest extends TestCase
         self::assertSame(['From' => 'ada@example.com', 'To' => 'grace@example.org', 'TextBody' => 'Hi'], $this->transport->lastBody());
     }
 
+    public function testTheFacadeSendsWithATemplate(): void
+    {
+        $result = Prawnwire::emails()->sendWithTemplate([
+            'from' => 'ada@example.com',
+            'to' => 'grace@example.org',
+            'templateAlias' => 'receipt',
+            'templateModel' => ['name' => 'Grace', 'receipt_id' => 'R-7'],
+        ]);
+
+        self::assertSame('9d1f7c3a-6e42-4b8d-a1c5-2f0e8b7a4d36', $result['messageId']);
+        $request = $this->transport->last();
+        self::assertSame('POST', $request->method);
+        self::assertSame('https://api.prawnwire.com/v1/email/withTemplate', $request->url);
+        self::assertSame(
+            ['From' => 'ada@example.com', 'To' => 'grace@example.org', 'TemplateModel' => ['name' => 'Grace', 'receipt_id' => 'R-7'], 'TemplateAlias' => 'receipt'],
+            $this->transport->lastBody(),
+        );
+    }
+
     public function testClientMethodsAreForwarded(): void
     {
         $this->transport->body = '{"org":{"id":"o","name":"Example Co","slug":"example-co"},"key":{"allowed_ips":[]}}';
@@ -42,7 +61,8 @@ final class FacadeTest extends TestCase
         $client = Prawnwire::client();
         $resources = [
             'emails', 'suppressions', 'domains', 'members', 'plans', 'contacts', 'lists', 'fields', 'tags', 'hooks',
-            'agentMailboxes', 'agentWebhooks',
+            'agentMailboxes', 'agentWebhooks', 'templates', 'events', 'segments', 'forms', 'goals', 'folders', 'campaigns', 'flows',
+            'newsletters', 'themes', 'components', 'footers', 'assets', 'sendingAddresses',
         ];
 
         foreach ($resources as $resource) {
